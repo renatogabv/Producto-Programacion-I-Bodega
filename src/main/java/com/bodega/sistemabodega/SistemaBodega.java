@@ -385,3 +385,4 @@ public static void main(String[] args) {
 // Ya acabe mano :V
 // Diogo, no lo toques porfavor, esta funcionando :v
 //UPDATE: No vi el silabo y  tuve que cambiar el JOptionPane por consola
+//UPDATE2: Ya esta ya
