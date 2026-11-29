@@ -30,7 +30,4 @@ public final class Constante {
          public static final String M_MERMA = "MERMA";
          public static final String M_ERROR = "ERROR_REGISTRO";
 
-         // Estados
-         public static final String E_ACTIVO = "ACTIVO";
-         public static final String E_INACTIVO = "INACTIVO";
 }
