@@ -45,23 +45,16 @@ public static void main(String[] args) {
 
             switch (op) {
                 case 1: {
-                    ArrayList<Categoria> activas = new ArrayList<>();
-                    for (Categoria cat : categorias) {
-                        if (cat.estaActiva()) {
-                            activas.add(cat);
-                        }
-                    }
-                    if (activas.isEmpty()) {
-                        System.out.println("No hay categorias activas. Crea una primero en la opcion 6.");
+                    if (categorias.isEmpty()) {
+                        System.out.println("No hay categorias. Crea una primero en la opcion 6.");
                         break;
                     }
-
                     System.out.println("\nSelecciona una categoria:");
-                    for (int i = 0; i < activas.size(); i++) {
-                        System.out.println((i + 1) + ". " + activas.get(i));
+                    for (int i = 0; i < categorias.size(); i++) {
+                        System.out.println((i + 1) + ". " + categorias.get(i));
                     }
-                    int idxCat = Consola.leerEnteroEnRango("Opcion de categoria: ", 1, activas.size()) - 1;
-                    Categoria catSel = activas.get(idxCat);
+                    int idxCat = Consola.leerEnteroEnRango("Opcion de categoria: ", 1, categorias.size()) - 1;
+                    Categoria catSel = categorias.get(idxCat);
 
                     String nombre = Consola.leerTexto("Ingresa el Nombre del Producto: ");
                     String unidad = Consola.leerOpcion(
@@ -76,6 +69,7 @@ public static void main(String[] args) {
 
                     Producto p = new Producto(catSel, nombre, unidad, preciocompra, precioventa, stock);
                     productos.add(p);
+                    catSel.agregarProducto(p);
                     System.out.println("PRODUCTO REGISTRADO con codigo: " + p.getCodigo());
                     break;
                 }
@@ -251,10 +245,9 @@ public static void main(String[] args) {
                             }
                             int idxDel = Consola.leerEnteroEnRango("Numero de categoria a eliminar: ", 1, categorias.size()) - 1;
                             Categoria eliminada = categorias.remove(idxDel);
-                            for (Producto p : productos) {
-                                if (p.getCategoria() == eliminada) {
-                                    p.desvincularCategoria();
-                                }
+                            // Agregacion: los productos siguen existiendo xd
+                            for (Producto p : eliminada.getProductos()) { 
+                                p.desvincularCategoria();
                             }
                             System.out.println("Categoria eliminada (" + eliminada.getNombre() + "). Los productos mantienen su nombre de categoria y codigo.");
                         }
