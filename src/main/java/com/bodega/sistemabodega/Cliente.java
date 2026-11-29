@@ -1,6 +1,5 @@
 package com.bodega.sistemabodega;
 
-import com.bodega.sistemabodega.util.Formato;
 import com.bodega.sistemabodega.util.Validador;
 
 public class Cliente extends EntidadComercial {
@@ -9,7 +8,6 @@ private double fiado;
 
     public Cliente(String dni, String nombre) {
         super(dni, nombre);
-        this.fiado = 0.0;
     }
 
     public Cliente(String dni, String nombre, String telefono) {
@@ -26,17 +24,6 @@ private double fiado;
         this.documento = limpio;
     }
 
-    public double getFiado() {
-        return fiado;
-    }
-
-    public void setFiado(double fiado) {
-        if (!Validador.esNoNegativo(fiado)) {
-            throw new IllegalArgumentException("El fiado no puede ser negativo");
-        }
-        this.fiado = Formato.redondearDosD(fiado);
-    }
-
     @Override
     public boolean validarDocumento() {
         return Validador.esDni(documento);
@@ -48,7 +35,6 @@ private double fiado;
                 + "DNI = " + getDocumento()
                 + ", nombre = " + getNombre()
                 + ", telefono = " + (getTelefono() != null ? getTelefono() : "Sin telefono")
-                + ", fiado = " + Formato.moneda(fiado)
                 + " }";
     }
 }
