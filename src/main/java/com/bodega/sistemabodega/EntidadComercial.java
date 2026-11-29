@@ -4,9 +4,9 @@ import com.bodega.sistemabodega.util.Validador;
 
 public class EntidadComercial {
 
-protected String documento;
-    protected String nombre;
-    protected String telefono;
+    protected String documento;
+    private String nombre;
+    private String telefono;
 
     public EntidadComercial(String documento, String nombre) {
         setDocumento(documento);
