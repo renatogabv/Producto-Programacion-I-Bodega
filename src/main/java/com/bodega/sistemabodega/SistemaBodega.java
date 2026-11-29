@@ -64,7 +64,8 @@ public static void main(String[] args) {
                             Constante.U_LITRO
                     );
                     double preciocompra = Consola.leerDecimal("Ingresa el Precio de Compra: ", 0.01); //Minimo 0.01 no puede ser 0.0
-                    double precioventa = Consola.leerDecimal("Ingresa el Precio de Venta: ", 0.0);
+                    // El precio de venta no puede ser menor al de compra
+                    double precioventa = Consola.leerDecimal("Ingresa el Precio de Venta: ", preciocompra);
                     int stock = Consola.leerEntero("Ingresa el Stock inicial: ", 0);
 
                     Producto p = new Producto(catSel, nombre, unidad, preciocompra, precioventa, stock);
