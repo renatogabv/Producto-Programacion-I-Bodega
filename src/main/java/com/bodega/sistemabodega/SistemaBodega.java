@@ -245,7 +245,7 @@ public static void main(String[] args) {
                             }
                             int idxDel = Consola.leerEnteroEnRango("Numero de categoria a eliminar: ", 1, categorias.size()) - 1;
                             Categoria eliminada = categorias.remove(idxDel);
-                            // Agregacion: los productos siguen existiendo xd
+                            // Agregacion: los productos siguen existiendo
                             for (Producto p : eliminada.getProductos()) { 
                                 p.desvincularCategoria();
                             }
