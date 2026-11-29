@@ -17,7 +17,8 @@ public final class Consola {
 
     private Consola() {
     }
-public static int leerEntero(String msg, int min) {
+    
+    public static int leerEntero(String msg, int min) {
         while (true) {
             try {
                 System.out.print(msg);
