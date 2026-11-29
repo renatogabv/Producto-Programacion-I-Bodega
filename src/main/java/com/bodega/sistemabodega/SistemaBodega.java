@@ -288,7 +288,14 @@ public static void main(String[] args) {
 
                     int cantSumar = Consola.leerEntero("Cantidad a agregar (" + prodSel.getUnidad() + "): ", 1);
                     double costoUnit = Consola.leerDecimal("Nuevo costo unitario (actual " + Formato.moneda(prodSel.getPrecioCompra()) + "): ", 0.01);
-
+                    
+                    // Si el nuevo costo supera al precio de venta, se venderia a perdida
+                    if (costoUnit > prodSel.getPrecioVenta()) {
+                    System.out.println("El nuevo costo supera el precio de venta actual (" + Formato.moneda(prodSel.getPrecioVenta()) + ").");
+                    double nuevoPrecio = Consola.leerDecimal("Ingresa el nuevo Precio de Venta: ", costoUnit);
+                    prodSel.setPrecioVenta(nuevoPrecio);
+                    }
+                    
                     if (provSel != null) {
                         Abastecimiento ab = new Abastecimiento(provSel, prodSel, cantSumar, costoUnit);
                         abastecimientos.add(ab);
