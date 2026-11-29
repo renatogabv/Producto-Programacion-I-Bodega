@@ -98,8 +98,8 @@ private static int totalproducto = 0;
     }
 
     public void setPrecioCompra(double preciocompra) {
-        if (!Validador.esNoNegativo(preciocompra)) {
-            throw new IllegalArgumentException("Precio de compra invalido");
+        if (!Validador.esPositivo(preciocompra)) {
+            throw new IllegalArgumentException("El precio de comprar debe ser mayor a 0");
         }
         this.preciocompra = Formato.redondearDosD(preciocompra);
     }
