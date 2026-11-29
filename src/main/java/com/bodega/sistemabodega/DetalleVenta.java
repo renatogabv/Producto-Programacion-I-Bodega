@@ -4,10 +4,10 @@ import com.bodega.sistemabodega.util.Formato;
 
 public class DetalleVenta {
 
-private Producto producto;
-    private int cantidad;
-    private double precioUnitario;
-    private double costoUnitario;
+    private final Producto producto;
+    private final int cantidad;
+    private final double precioUnitario;
+    private final double costoUnitario;
 
     public DetalleVenta(Producto producto, int cantidad) {
         if (producto == null) {
