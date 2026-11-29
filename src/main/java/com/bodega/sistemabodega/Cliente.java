@@ -3,8 +3,6 @@ package com.bodega.sistemabodega;
 import com.bodega.sistemabodega.util.Validador;
 
 public class Cliente extends EntidadComercial {
-    
-private double fiado;
 
     public Cliente(String dni, String nombre) {
         super(dni, nombre);
@@ -12,7 +10,6 @@ private double fiado;
 
     public Cliente(String dni, String nombre, String telefono) {
         super(dni, nombre, telefono);
-        this.fiado = 0.0;
     }
 
     @Override
