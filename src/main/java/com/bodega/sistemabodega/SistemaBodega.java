@@ -63,7 +63,7 @@ public static void main(String[] args) {
                             Constante.U_KILO,
                             Constante.U_LITRO
                     );
-                    double preciocompra = Consola.leerDecimal("Ingresa el Precio de Compra: ", 0.0);
+                    double preciocompra = Consola.leerDecimal("Ingresa el Precio de Compra: ", 0.01); //Minimo 0.01 no puede ser 0.0
                     double precioventa = Consola.leerDecimal("Ingresa el Precio de Venta: ", 0.0);
                     int stock = Consola.leerEntero("Ingresa el Stock inicial: ", 0);
 
@@ -286,7 +286,7 @@ public static void main(String[] args) {
                     }
 
                     int cantSumar = Consola.leerEntero("Cantidad a agregar (" + prodSel.getUnidad() + "): ", 1);
-                    double costoUnit = Consola.leerDecimal("Nuevo costo unitario (actual " + Formato.moneda(prodSel.getPrecioCompra()) + "): ", 0.0);
+                    double costoUnit = Consola.leerDecimal("Nuevo costo unitario (actual " + Formato.moneda(prodSel.getPrecioCompra()) + "): ", 0.01);
 
                     if (provSel != null) {
                         Abastecimiento ab = new Abastecimiento(provSel, prodSel, cantSumar, costoUnit);
