@@ -1,9 +1,9 @@
 
 package com.bodega.sistemabodega;
 
-import com.bodega.sistemabodega.util.Constante;
 import com.bodega.sistemabodega.util.Formato;
 import com.bodega.sistemabodega.util.Validador;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.Set;
 
@@ -11,9 +11,11 @@ public class Categoria {
     
  private String nombre;
     private String codigo; // Prefijo ej. CRN
-    private String estado;
     private int contadorProductos;
-
+    
+    // Agregacion: categoria agrupa productos, pero no los crea ni destruye 
+    private final ArrayList<Producto> productos;
+    
     public Categoria(String nombre) {
         this(nombre, new HashSet<>());
     }
@@ -21,7 +23,7 @@ public class Categoria {
     public Categoria(String nombre, Set<String> codigosExistentes) {
         setNombre(nombre);
         this.codigo = generarCodigoUnico(this.nombre, codigosExistentes);
-        this.estado = Constante.E_ACTIVO;
+        this.productos = new ArrayList<>();
         this.contadorProductos = 0;
     }
 
@@ -69,26 +71,20 @@ public class Categoria {
     public String getCodigo() {
         return codigo;
     }
-
-    public String getEstado() {
-        return estado;
+    
+    public void agregarProducto(Producto producto) {
+        if (producto == null) {
+            throw new IllegalArgumentException("El producto no puede ser nulo");
+        }
+        productos.add(producto);
     }
-
-    public void desactivar() {
-        this.estado = Constante.E_INACTIVO;
+    
+    public ArrayList<Producto> getProductos() {
+        return new ArrayList<>(productos);
     }
-
-    public void activar() {
-        this.estado = Constante.E_ACTIVO;
-    }
-
-    public boolean estaActiva() {
-        return Constante.E_ACTIVO.equals(this.estado);
-    }
-
+    
     @Override
     public String toString() {
-        return "[" + codigo + "] " + nombre + " (" + estado + ")";
-    }   
-    
+        return "[" + codigo + "] " + nombre + " (" + productos.size() + " productos)";
+    }
 }
