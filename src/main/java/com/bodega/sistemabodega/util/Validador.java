@@ -67,8 +67,4 @@ public class Validador {
     public static boolean esPositivo(double v) {
         return v > 0;
     }
-
-    public static boolean esNoNegativo(double v) {
-        return v >= 0;
-    }
 }
