@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 public class Abastecimiento {
  
-private final Proveedor proveedor;
+    private final Proveedor proveedor;
     private final Producto producto;
     private final int cantidad;
     private final double costoUnitario;
@@ -22,12 +22,15 @@ private final Proveedor proveedor;
         if (cantidad <= 0) {
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
         }
+        if (costoUnitario <= 0){
+            throw new IllegalArgumentException("El costo unitario debe ser mayor a 0");
+        }
         if (!producto.aumentarStock(cantidad)) {
             throw new IllegalArgumentException("No se pudo aumentar el stock del producto");
         }
-        if (costoUnitario >= 0) {
-            producto.setPrecioCompra(costoUnitario);
-        }
+        
+        producto.setPrecioCompra(costoUnitario);
+        
         this.proveedor = proveedor;
         this.producto = producto;
         this.cantidad = cantidad;
