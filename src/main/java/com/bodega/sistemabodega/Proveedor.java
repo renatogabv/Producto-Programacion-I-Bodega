@@ -37,11 +37,6 @@ private String rubro;
     }
 
     @Override
-    public boolean validarDocumento() {
-        return Validador.esRuc(documento);
-    }
-
-    @Override
     public String toString() {
         return "Proveedor{ "
                 + "RUC = " + getDocumento()

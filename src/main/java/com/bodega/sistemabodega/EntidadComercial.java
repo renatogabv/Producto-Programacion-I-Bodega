@@ -45,11 +45,7 @@ protected String documento;
         }
         this.telefono = limpio;
     }
-
-    public boolean validarDocumento() {
-        return !Validador.esVacio(documento);
-    }
-
+    
     public String getDocumento() {
         return documento;
     }

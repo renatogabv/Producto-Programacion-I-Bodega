@@ -25,11 +25,6 @@ private double fiado;
     }
 
     @Override
-    public boolean validarDocumento() {
-        return Validador.esDni(documento);
-    }
-
-    @Override
     public String toString() {
         return "Cliente{ "
                 + "DNI = " + getDocumento()
