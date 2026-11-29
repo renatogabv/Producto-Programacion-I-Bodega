@@ -16,7 +16,7 @@ public class Venta {
     private double total;
     private double ganancia;
     private double montopagado;
-    private ArrayList<DetalleVenta> detalles;
+    private final ArrayList<DetalleVenta> detalles;
 
     public Venta(Cliente cliente) {
         if (cliente == null) {
@@ -66,7 +66,7 @@ public class Venta {
     }
 
     public ArrayList<DetalleVenta> getDetalles() {
-        return detalles;
+        return new ArrayList<>(detalles);
     }
 
     public void setTipopago(String tipopago) {
