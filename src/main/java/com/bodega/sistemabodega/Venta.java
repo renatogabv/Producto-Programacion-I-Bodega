@@ -9,9 +9,9 @@ import java.util.ArrayList;
 public class Venta {
 
     private static int contadorventa = 0;
-    private int numero;
-    private LocalDateTime fechaHora;
-    private Cliente cliente;
+    private final int numero;
+    private final LocalDateTime fechaHora;
+    private final Cliente cliente;
     private String tipopago;
     private double total;
     private double ganancia;
