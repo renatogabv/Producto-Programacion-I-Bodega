@@ -105,8 +105,8 @@ private static int totalproducto = 0;
     }
 
     public void setPrecioVenta(double precioventa) {
-        if (!Validador.esNoNegativo(precioventa)) {
-            throw new IllegalArgumentException("Precio de venta invalido");
+        if (!Validador.esPositivo(precioventa)) {
+            throw new IllegalArgumentException("El precio de venta debe ser mayor a 0");
         }
         this.precioventa = Formato.redondearDosD(precioventa);
     }
