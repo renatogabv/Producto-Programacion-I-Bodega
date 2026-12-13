@@ -6,7 +6,7 @@ import com.bodega.sistemabodega.util.Validador;
 
 public class Producto {
 
-private static int totalproducto = 0;
+    private static int totalproducto = 0;
     private String nombre;
     private String codigo;
     private Categoria categoria;
@@ -99,7 +99,7 @@ private static int totalproducto = 0;
 
     public void setPrecioCompra(double preciocompra) {
         if (!Validador.esPositivo(preciocompra)) {
-            throw new IllegalArgumentException("El precio de comprar debe ser mayor a 0");
+            throw new IllegalArgumentException("Debe comprar algo válido");
         }
         this.preciocompra = Formato.redondearDosD(preciocompra);
     }
@@ -133,4 +133,19 @@ private static int totalproducto = 0;
         this.stock -= cantidad;
         return true;
     }
+    
+    //Se movio esta salida del "main" porque lo sobrecargaba
+    @Override
+    public String toString() {
+        return "\n----------------------"
+                + "\nCodigo: " + codigo
+                + "\nNombre: " + nombre
+                + "\nCategoria: " + getNombreCategoria()
+                + "\nUnidad: " + unidad
+                + "\nPrecio de compra: " + Formato.moneda(preciocompra)
+                + "\nPrecio de venta: " + Formato.moneda(precioventa)
+                + "\nStock: " + stock + " " + unidad
+                + "\n----------------------";
+    }
+
 }

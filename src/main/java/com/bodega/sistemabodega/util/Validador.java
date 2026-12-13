@@ -8,7 +8,7 @@ package com.bodega.sistemabodega.util;
  *
  * @author Lerovix
  */
-public class Validador {
+public final class Validador {
 
     //validador privado es para que nada pueda cambiar la información NO CAMBIAR
     private Validador() {
@@ -66,5 +66,9 @@ public class Validador {
 
     public static boolean esPositivo(double v) {
         return v > 0;
+    }
+    
+    public static boolean esNoNegativo(double v) {
+        return v >= 0;
     }
 }
