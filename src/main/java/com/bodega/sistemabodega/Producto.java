@@ -4,7 +4,7 @@ import com.bodega.sistemabodega.util.Constante;
 import com.bodega.sistemabodega.util.Formato;
 import com.bodega.sistemabodega.util.Validador;
 
-public class Producto {
+public class Producto implements Imprimible {
 
     private static int totalproducto = 0;
     private String nombre;
@@ -147,5 +147,10 @@ public class Producto {
                 + "\nStock: " + stock + " " + unidad
                 + "\n----------------------";
     }
-
+    @Override 
+    public void imprimir() {
+        System.out.println(this.toString());
+    }
+//Dr. Vega, a este punto siendo las 23:21 del 17/12/26
+    //Ya no entiendo mi codigo :c
 }

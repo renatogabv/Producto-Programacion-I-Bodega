@@ -35,7 +35,13 @@ private String rubro;
     public String getRubro() {
         return rubro;
     }
-
+    @Override
+    public String generarResumen() {
+        return "[PROVEDOR] " + getNombre()
+                + " | RUC: " +getDocumento()
+                + " | Rubro: " + rubro
+                + " | Tel: " + (getTelefono() != null ? getTelefono() : "Sin telefono");
+    }
     @Override
     public String toString() {
         return "Proveedor{ "

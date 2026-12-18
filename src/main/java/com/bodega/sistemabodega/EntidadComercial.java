@@ -2,7 +2,7 @@ package com.bodega.sistemabodega;
 
 import com.bodega.sistemabodega.util.Validador;
 
-public class EntidadComercial {
+public abstract class EntidadComercial {
 
     protected String documento;
     private String nombre;
@@ -57,4 +57,6 @@ public class EntidadComercial {
     public String getTelefono() {
         return telefono;
     }
+    public abstract String generarResumen();
+    
 }

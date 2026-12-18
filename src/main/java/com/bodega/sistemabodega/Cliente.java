@@ -20,7 +20,13 @@ public class Cliente extends EntidadComercial {
         }
         this.documento = limpio;
     }
-
+    
+    @Override
+    public String generarResumen() {
+        return "[CLIENTE] " + getNombre()
+                    + " | DNI: " + getDocumento()
+                    + " | Tel: "  + (getTelefono() != null ? getTelefono(): "Sin telefono");
+    }
     @Override
     public String toString() {
         return "Cliente{ "
