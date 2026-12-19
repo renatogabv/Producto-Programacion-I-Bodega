@@ -13,8 +13,7 @@ public class SistemaBodega {
     public static void main(String[] args) {
         ArrayList<Categoria> categorias = new ArrayList<>();
         ArrayList<Producto> productos = new ArrayList<>();
-        ArrayList<Cliente> clientes = new ArrayList<>();
-        ArrayList<Proveedor> proveedores = new ArrayList<>();
+        ArrayList<EntidadComercial> entidades = new ArrayList<>();
         ArrayList<Venta> ventas = new ArrayList<>();
         ArrayList<Abastecimiento> abastecimientos = new ArrayList<>();
         ArrayList<BajaProducto> bajas = new ArrayList<>();
@@ -35,11 +34,11 @@ public class SistemaBodega {
             switch (op) {
                 case 1  -> registrarProducto(categorias, productos);
                 case 2  -> consultarProductos(productos);
-                case 3  -> registrarCliente(clientes);
-                case 4  -> registrarProveedor(proveedores);
-                case 5  -> registrarVenta(productos, clientes, ventas);
+                case 3  -> registrarCliente(entidades);
+                case 4  -> registrarProveedor(entidades);
+                case 5  -> registrarVenta(productos, entidades, ventas);
                 case 6  -> gestionarCategorias(categorias, codigosCat);
-                case 7  -> reabastecerStock(productos, proveedores, abastecimientos);
+                case 7  -> reabastecerStock(productos, entidades, abastecimientos);
                 case 8  -> darDeBajaProducto(productos, bajas);
                 case 9  -> consultarHistorialVentas(ventas);
                 case 10 -> System.out.println("Se cerro el programa");
@@ -72,15 +71,37 @@ public class SistemaBodega {
         return null;
     }
 
-    private static Cliente buscarCliente(ArrayList<Cliente> clientes, String dni) {
-        for (Cliente c : clientes) {
-            if (c.getDocumento().equals(dni)) {
-                return c;
+    private static Cliente buscarCliente(ArrayList<EntidadComercial> entidades, String dni) {
+        for (EntidadComercial e : entidades) {
+            if (e instanceof Cliente) {
+                Cliente cliente = (Cliente) e;
+                if (dni.equals(cliente.getDocumento())) {
+                    return cliente;
+                }
             }
         }
         return null;
     }
 
+    private static boolean existeCliente(ArrayList<EntidadComercial> entidades) {
+        for (EntidadComercial e : entidades) {
+            if (e instanceof Cliente) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    private static ArrayList<Proveedor> obtenerProveedores(ArrayList<EntidadComercial> entidades) {
+        ArrayList<Proveedor> proveedores = new ArrayList<>();
+        for (EntidadComercial e : entidades) {
+            if (e instanceof Proveedor) {
+                proveedores.add((Proveedor) e);
+            }
+        }
+        return proveedores;
+    }    
+    
     private static void registrarProducto(ArrayList<Categoria> categorias, ArrayList<Producto> productos) {
         if (categorias.isEmpty()) {
             System.out.println("No hay categorias. Crea una primero en la opcion 6.");
@@ -119,7 +140,7 @@ public class SistemaBodega {
         }
     }
 
-    private static void registrarCliente(ArrayList<Cliente> clientes) {
+    private static void registrarCliente(ArrayList<EntidadComercial> entidades) {
         String dni = Consola.leerConValidacion(
                 "\nIngresa el DNI del Cliente: ",
                 Validador::esDni,
@@ -135,11 +156,11 @@ public class SistemaBodega {
         Cliente c = Validador.esVacio(telefono)
                 ? new Cliente(dni, nombre)
                 : new Cliente(dni, nombre, telefono);
-        clientes.add(c);
+        entidades.add(c);
         System.out.println("CLIENTE REGISTRADO: " + c);
     }
 
-    private static void registrarProveedor(ArrayList<Proveedor> proveedores) {
+    private static void registrarProveedor(ArrayList<EntidadComercial> entidades) {
         String ruc = Consola.leerConValidacion(
                 "\nIngresa el RUC del Proveedor: ",
                 Validador::esRuc,
@@ -156,12 +177,12 @@ public class SistemaBodega {
         Proveedor prov = Validador.esVacio(telefono)
                 ? new Proveedor(ruc, razonSocial, rubro)
                 : new Proveedor(ruc, razonSocial, telefono, rubro);
-        proveedores.add(prov);
+        entidades.add(prov);
         System.out.println("PROVEEDOR REGISTRADO: " + prov);
     }
 
-    private static void registrarVenta(ArrayList<Producto> productos, ArrayList<Cliente> clientes, ArrayList<Venta> ventas) {
-        if (productos.isEmpty() || clientes.isEmpty()) {
+    private static void registrarVenta(ArrayList<Producto> productos, ArrayList<EntidadComercial> entidades, ArrayList<Venta> ventas) {
+      if (productos.isEmpty() || !existeCliente(entidades)) {
             System.out.println("Debes tener al menos un cliente y un producto registrado para vender.");
             return;
         }
@@ -170,7 +191,7 @@ public class SistemaBodega {
                 Validador::esDni,
                 "DNI invalido (8 digitos)."
         );
-        Cliente clienteVenta = buscarCliente(clientes, dniBuscar);
+        Cliente clienteVenta = buscarCliente(entidades, dniBuscar);
         if (clienteVenta == null) {
             System.out.println("Cliente no encontrado.");
             return;
@@ -258,7 +279,7 @@ public class SistemaBodega {
         }
     }
 
-    private static void reabastecerStock(ArrayList<Producto> productos, ArrayList<Proveedor> proveedores, ArrayList<Abastecimiento> abastecimientos) {
+   private static void reabastecerStock(ArrayList<Producto> productos, ArrayList<EntidadComercial> entidades, ArrayList<Abastecimiento> abastecimientos) {
         if (productos.isEmpty()) {
             System.out.println("No hay productos registrados.");
             return;
@@ -269,12 +290,16 @@ public class SistemaBodega {
             System.out.println("Producto no encontrado.");
             return;
         }
-
+        ArrayList<Proveedor> proveedores = obtenerProveedores(entidades);
+        
         Proveedor provSel = null;
         if (!proveedores.isEmpty()) {
             System.out.println("Selecciona proveedor:");
             for (int i = 0; i < proveedores.size(); i++) {
-                System.out.println((i + 1) + ". " + proveedores.get(i));
+                Proveedor p = proveedores.get(i);
+                System.out.println((i + 1) + ". " + p.getNombre()
+                        + " | RUC: " + p.getDocumento()
+                        + " | Rubro: " + p.getRubro());
             }
             int idxProv = Consola.leerEnteroEnRango("Proveedor: ", 1, proveedores.size()) - 1;
             provSel = proveedores.get(idxProv);
