@@ -29,14 +29,14 @@ public final class Consola {
                 }
                 return v;
             } catch (NumberFormatException e) {
-                System.out.println("Ingresa un número entero válido");
+                System.out.println("Ingresa un numero entero valido");
             }
         }
     }
 
     public static int leerEnteroEnRango(String msg, int min, int max) {
         if (min > max) {
-            throw new IllegalArgumentException("El mínimo (" + min + ") no puede ser mayor que el máximo (" + max + ")");
+            throw new IllegalArgumentException("El minimo (" + min + ") no puede ser mayor que el maximo (" + max + ")");
         }
         while (true) {
             int v = leerEntero(msg, min);
@@ -53,7 +53,7 @@ public final class Consola {
                 System.out.print(msg);
                 double v = Double.parseDouble(sc.nextLine().trim());
                 if (Double.isNaN(v) || Double.isInfinite(v)) {
-                    System.out.println("Ingresa un número válido");
+                    System.out.println("Ingresa un numero valido");
                     continue;
                 }
                 if (v < min) {
@@ -62,7 +62,7 @@ public final class Consola {
                 }
                 return v;
             } catch (NumberFormatException e) {
-                System.out.println("Ingresa un número válido");
+                System.out.println("Ingresa un numero valido");
             }
         }
     }
@@ -74,7 +74,7 @@ public final class Consola {
             if (!v.isEmpty()) {
                 return v;
             }
-            System.out.println("Este campo no puede quedar vacío");
+            System.out.println("Este campo no puede quedar vacio");
         }
     }
 
@@ -96,7 +96,7 @@ public final class Consola {
 
     public static String leerOpcion(String msg, String... opciones) {
         if (opciones == null || opciones.length == 0) {
-            throw new IllegalArgumentException("Debe indicar al menos una opción válida");
+            throw new IllegalArgumentException("Debe indicar al menos una opción valida");
         }
         while (true) {
             System.out.print(msg);
@@ -106,7 +106,7 @@ public final class Consola {
                     return op.toUpperCase();
                 }
             }
-            System.out.println("Opción inválida. Válidas: " + String.join(", ", opciones));
+            System.out.println("Opcion invalida. Validas: " + String.join(", ", opciones));
         }
     }
 
