@@ -13,7 +13,6 @@ public class Categoria {
     private String codigo; // Prefijo ej. CRN
     private int contadorProductos;
     
-    // Agregacion: categoria agrupa productos, pero no los crea ni destruye 
     private final ArrayList<Producto> productos;
     
     public Categoria(String nombre) {
