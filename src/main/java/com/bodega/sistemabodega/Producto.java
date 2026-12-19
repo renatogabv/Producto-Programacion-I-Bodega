@@ -74,7 +74,6 @@ public class Producto implements Imprimible {
         this.nombre = nombre.trim();
     }
 
-    // Agregacion: si la categoria luego se elimina de la lista, el producto conserva nombreCategoria y su codigo
     public void setCategoria(Categoria categoria) {
         if (categoria == null) {
             throw new IllegalArgumentException("La categoria no puede ser nula");
@@ -99,7 +98,7 @@ public class Producto implements Imprimible {
 
     public void setPrecioCompra(double preciocompra) {
         if (!Validador.esPositivo(preciocompra)) {
-            throw new IllegalArgumentException("Debe comprar algo válido");
+            throw new IllegalArgumentException("Debe comprar algo valido");
         }
         this.preciocompra = Formato.redondearDosD(preciocompra);
     }
