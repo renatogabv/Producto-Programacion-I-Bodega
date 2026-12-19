@@ -10,7 +10,7 @@ public class Boleta implements Imprimible{
 
     public Boleta(Venta venta) {
         if (venta == null) {
-            throw new IllegalArgumentException("La boleta requiere una venta válida");
+            throw new IllegalArgumentException("La boleta requiere una venta valida");
         }
         this.venta = venta;
         this.numeroBoleta = Formato.numBoleta(venta.getNumero());
