@@ -29,7 +29,7 @@ public class SistemaBodega {
         int op;
         do {
             mostrarMenu();
-            op = Consola.leerEnteroEnRango("Selecciona una opcion: ", 1, 10);
+            op = Consola.leerEnteroEnRango("Selecciona una opcion: ", 1, 11);
 
             switch (op) {
                 case 1  -> registrarProducto(categorias, productos);
@@ -41,9 +41,10 @@ public class SistemaBodega {
                 case 7  -> reabastecerStock(productos, entidades, abastecimientos);
                 case 8  -> darDeBajaProducto(productos, bajas);
                 case 9  -> consultarHistorialVentas(ventas);
-                case 10 -> System.out.println("Se cerro el programa");
+                case 10 -> listarDirectorioComercial(entidades);
+                case 11 -> System.out.println("Se cerro el programa");
             }
-        } while (op != 10);
+        } while (op != 11);
 
         Consola.cerrar();
     }
@@ -59,7 +60,8 @@ public class SistemaBodega {
         System.out.println("7. Reabastecer Stock (Asociar Proveedor)");
         System.out.println("8. Dar de Baja Producto (con Motivo)");
         System.out.println("9. Consultar Historial de Ventas");
-        System.out.println("10. Salir del Menu");
+        System.out.println("10. Listar Directorio Comercial");
+        System.out.println("11. Salir del Menu");
     }
 
     private static Producto buscarProducto(ArrayList<Producto> productos, String codigo) {
@@ -137,6 +139,18 @@ public class SistemaBodega {
         }
         for (Producto producto : productos) {
             System.out.println(producto);
+        }
+    }
+    
+    private static void listarDirectorioComercial(ArrayList<EntidadComercial> entidades) {
+        if (entidades.isEmpty()) {
+            System.out.println("\nNo hay clientes ni proveedores registrados.");
+            return;
+        }
+
+    System.out.println("\n===== DIRECTORIO COMERCIAL =====");
+        for (EntidadComercial entidad : entidades) {
+            System.out.println(entidad.generarResumen());
         }
     }
 
