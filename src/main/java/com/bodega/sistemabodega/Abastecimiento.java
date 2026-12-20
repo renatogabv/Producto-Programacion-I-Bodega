@@ -1,11 +1,10 @@
-
 package com.bodega.sistemabodega;
 
 import com.bodega.sistemabodega.util.Formato;
 import java.time.LocalDateTime;
 
 public class Abastecimiento {
- 
+
     private final Proveedor proveedor;
     private final Producto producto;
     private final int cantidad;
@@ -22,15 +21,15 @@ public class Abastecimiento {
         if (cantidad <= 0) {
             throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
         }
-        if (costoUnitario <= 0){
+        if (costoUnitario <= 0) {
             throw new IllegalArgumentException("El costo unitario debe ser mayor a 0");
         }
         if (!producto.aumentarStock(cantidad)) {
             throw new IllegalArgumentException("No se pudo aumentar el stock del producto");
         }
-        
+
         producto.setPrecioCompra(costoUnitario);
-        
+
         this.proveedor = proveedor;
         this.producto = producto;
         this.cantidad = cantidad;
@@ -69,6 +68,6 @@ public class Abastecimiento {
                 + " | Prod: " + producto.getCodigo() + " - " + producto.getNombre()
                 + " | +" + cantidad + " " + producto.getUnidad()
                 + " | Total: " + Formato.moneda(getTotalCosto());
-    }    
-    
+    }
+
 }

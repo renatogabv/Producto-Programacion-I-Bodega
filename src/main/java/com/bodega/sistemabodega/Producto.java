@@ -98,7 +98,7 @@ public class Producto implements Imprimible {
 
     public void setPrecioCompra(double preciocompra) {
         if (!Validador.esPositivo(preciocompra)) {
-            throw new IllegalArgumentException("Debe comprar algo valido");
+            throw new IllegalArgumentException("El precio de compra debe ser mayor que 0");
         }
         this.preciocompra = Formato.redondearDosD(preciocompra);
     }
@@ -132,7 +132,7 @@ public class Producto implements Imprimible {
         this.stock -= cantidad;
         return true;
     }
-    
+
     //Se movio esta salida del "main" porque lo sobrecargaba
     @Override
     public String toString() {
@@ -146,10 +146,9 @@ public class Producto implements Imprimible {
                 + "\nStock: " + stock + " " + unidad
                 + "\n----------------------";
     }
-    @Override 
+
+    @Override
     public void imprimir() {
         System.out.println(this.toString());
     }
-//Dr. Vega, a este punto siendo las 23:21 del 17/12/26
-    //Ya no entiendo mi codigo :c
 }

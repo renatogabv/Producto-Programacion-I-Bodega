@@ -32,17 +32,28 @@ public class SistemaBodega {
             op = Consola.leerEnteroEnRango("Selecciona una opcion: ", 1, 11);
 
             switch (op) {
-                case 1  -> registrarProducto(categorias, productos);
-                case 2  -> consultarProductos(productos);
-                case 3  -> registrarCliente(entidades);
-                case 4  -> registrarProveedor(entidades);
-                case 5  -> registrarVenta(productos, entidades, ventas);
-                case 6  -> gestionarCategorias(categorias, codigosCat);
-                case 7  -> reabastecerStock(productos, entidades, abastecimientos);
-                case 8  -> darDeBajaProducto(productos, bajas);
-                case 9  -> consultarHistorialVentas(ventas);
-                case 10 -> listarDirectorioComercial(entidades);
-                case 11 -> System.out.println("Se cerro el programa");
+                case 1 ->
+                    registrarProducto(categorias, productos);
+                case 2 ->
+                    consultarProductos(productos);
+                case 3 ->
+                    registrarCliente(entidades);
+                case 4 ->
+                    registrarProveedor(entidades);
+                case 5 ->
+                    registrarVenta(productos, entidades, ventas);
+                case 6 ->
+                    gestionarCategorias(categorias, codigosCat);
+                case 7 ->
+                    reabastecerStock(productos, entidades, abastecimientos);
+                case 8 ->
+                    darDeBajaProducto(productos, bajas);
+                case 9 ->
+                    consultarHistorialVentas(ventas);
+                case 10 ->
+                    listarDirectorioComercial(entidades);
+                case 11 ->
+                    System.out.println("Se cerro el programa");
             }
         } while (op != 11);
 
@@ -102,8 +113,8 @@ public class SistemaBodega {
             }
         }
         return proveedores;
-    }    
-    
+    }
+
     private static void registrarProducto(ArrayList<Categoria> categorias, ArrayList<Producto> productos) {
         if (categorias.isEmpty()) {
             System.out.println("No hay categorias. Crea una primero en la opcion 6.");
@@ -138,17 +149,17 @@ public class SistemaBodega {
             return;
         }
         for (Producto producto : productos) {
-            System.out.println(producto);
+            producto.imprimir();
         }
     }
-    
+
     private static void listarDirectorioComercial(ArrayList<EntidadComercial> entidades) {
         if (entidades.isEmpty()) {
             System.out.println("\nNo hay clientes ni proveedores registrados.");
             return;
         }
 
-    System.out.println("\n===== DIRECTORIO COMERCIAL =====");
+        System.out.println("\n===== DIRECTORIO COMERCIAL =====");
         for (EntidadComercial entidad : entidades) {
             System.out.println(entidad.generarResumen());
         }
@@ -196,7 +207,7 @@ public class SistemaBodega {
     }
 
     private static void registrarVenta(ArrayList<Producto> productos, ArrayList<EntidadComercial> entidades, ArrayList<Venta> ventas) {
-      if (productos.isEmpty() || !existeCliente(entidades)) {
+        if (productos.isEmpty() || !existeCliente(entidades)) {
             System.out.println("Debes tener al menos un cliente y un producto registrado para vender.");
             return;
         }
@@ -252,7 +263,7 @@ public class SistemaBodega {
         ventas.add(venta);
 
         Boleta boleta = new Boleta(venta);
-        boleta.imprimirBoleta();
+        boleta.imprimir();
     }
 
     private static void gestionarCategorias(ArrayList<Categoria> categorias, Set<String> codigosCat) {
@@ -292,7 +303,7 @@ public class SistemaBodega {
         }
     }
 
-   private static void reabastecerStock(ArrayList<Producto> productos, ArrayList<EntidadComercial> entidades, ArrayList<Abastecimiento> abastecimientos) {
+    private static void reabastecerStock(ArrayList<Producto> productos, ArrayList<EntidadComercial> entidades, ArrayList<Abastecimiento> abastecimientos) {
         if (productos.isEmpty()) {
             System.out.println("No hay productos registrados.");
             return;
@@ -304,7 +315,7 @@ public class SistemaBodega {
             return;
         }
         ArrayList<Proveedor> proveedores = obtenerProveedores(entidades);
-        
+
         Proveedor provSel = null;
         if (!proveedores.isEmpty()) {
             System.out.println("Selecciona proveedor:");
@@ -397,9 +408,3 @@ public class SistemaBodega {
         System.out.println("Ganancia total : " + Formato.moneda(gananciaGeneral));
     }
 }
-
-// Ya acabe mano :V
-// Diogo, no lo toques porfavor, esta funcionando :v
-//UPDATE: No vi el silabo y  tuve que cambiar el JOptionPane por consola
-//UPDATE2: Ya esta ya
-//En funcionamiento es lo mismo pero para evitar que el swicht esté muy lleno se cambio por funciones por caso y ya xd

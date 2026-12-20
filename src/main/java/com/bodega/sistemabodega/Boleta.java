@@ -3,7 +3,7 @@ package com.bodega.sistemabodega;
 import com.bodega.sistemabodega.util.Constante;
 import com.bodega.sistemabodega.util.Formato;
 
-public class Boleta implements Imprimible{
+public class Boleta implements Imprimible {
 
     private String numeroBoleta;
     private Venta venta;
@@ -27,10 +27,6 @@ public class Boleta implements Imprimible{
     public double calcularSubtotalSinIgv() {
         return Formato.redondearDosD(venta.getTotal() / (1.0 + Constante.IGV));
     }
-    
-    public double calcularSubTotalSinIgv() {
-        return Formato.redondearDosD(venta.getTotal() / (1.0 + Constante.IGV));
-    }
 
     public double calcularIgv() {
         return Formato.redondearDosD(venta.getTotal() - calcularSubtotalSinIgv());
@@ -51,9 +47,10 @@ public class Boleta implements Imprimible{
         System.out.println("Pagado         : " + Formato.moneda(venta.getMontopagado()));
         System.out.println("Vuelto         : " + Formato.moneda(venta.calcularVuelto()));
     }
+
     @Override
     public void imprimir() {
         imprimirBoleta();
-        
+
     }
 }

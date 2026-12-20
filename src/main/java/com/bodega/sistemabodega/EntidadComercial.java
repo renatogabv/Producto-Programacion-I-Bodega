@@ -45,7 +45,7 @@ public abstract class EntidadComercial {
         }
         this.telefono = limpio;
     }
-    
+
     public String getDocumento() {
         return documento;
     }
@@ -57,6 +57,7 @@ public abstract class EntidadComercial {
     public String getTelefono() {
         return telefono;
     }
+
     public abstract String generarResumen();
-    
+
 }

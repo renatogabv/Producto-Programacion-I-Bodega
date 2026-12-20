@@ -12,3 +12,5 @@ Thumbs.db
 # Compilación / IDE (si aplica a tu proyecto)
 target/
 build/
+
+nb-configuration.xml

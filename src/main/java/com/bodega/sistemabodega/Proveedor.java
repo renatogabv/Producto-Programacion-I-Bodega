@@ -4,7 +4,7 @@ import com.bodega.sistemabodega.util.Validador;
 
 public class Proveedor extends EntidadComercial {
 
-private String rubro;
+    private String rubro;
 
     public Proveedor(String ruc, String razonSocial, String rubro) {
         super(ruc, razonSocial);
@@ -35,13 +35,15 @@ private String rubro;
     public String getRubro() {
         return rubro;
     }
+
     @Override
     public String generarResumen() {
-        return "[PROVEDOR] " + getNombre()
-                + " | RUC: " +getDocumento()
+        return "[PROVEEDOR] " + getNombre()
+                + " | RUC: " + getDocumento()
                 + " | Rubro: " + rubro
                 + " | Tel: " + (getTelefono() != null ? getTelefono() : "Sin telefono");
     }
+
     @Override
     public String toString() {
         return "Proveedor{ "

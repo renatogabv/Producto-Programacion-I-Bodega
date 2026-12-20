@@ -1,4 +1,3 @@
-
 package com.bodega.sistemabodega;
 
 import com.bodega.sistemabodega.util.Formato;
@@ -8,13 +7,13 @@ import java.util.HashSet;
 import java.util.Set;
 
 public class Categoria {
-    
- private String nombre;
+
+    private String nombre;
     private String codigo; // Prefijo ej. CRN
     private int contadorProductos;
-    
+
     private final ArrayList<Producto> productos;
-    
+
     public Categoria(String nombre) {
         this(nombre, new HashSet<>());
     }
@@ -70,18 +69,18 @@ public class Categoria {
     public String getCodigo() {
         return codigo;
     }
-    
+
     public void agregarProducto(Producto producto) {
         if (producto == null) {
             throw new IllegalArgumentException("El producto no puede ser nulo");
         }
         productos.add(producto);
     }
-    
+
     public ArrayList<Producto> getProductos() {
         return new ArrayList<>(productos);
     }
-    
+
     @Override
     public String toString() {
         return "[" + codigo + "] " + nombre + " (" + productos.size() + " productos)";

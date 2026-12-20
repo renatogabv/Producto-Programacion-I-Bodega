@@ -1,4 +1,3 @@
-
 package com.bodega.sistemabodega;
 
 import com.bodega.sistemabodega.util.Formato;
@@ -7,7 +6,7 @@ import java.time.LocalDateTime;
 
 public class BajaProducto {
 
-private final Producto producto;
+    private final Producto producto;
     private final int cantidad;
     private final String motivo;
     private final LocalDateTime fechaHora;
@@ -51,5 +50,5 @@ private final Producto producto;
                 + " | -" + cantidad + " " + producto.getUnidad()
                 + " | Motivo: " + motivo;
     }
-    
+
 }

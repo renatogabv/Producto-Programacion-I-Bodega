@@ -1,21 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package com.bodega.sistemabodega.util;
 
-/**
- *
- * @author Lerovix
- */
 public final class Validador {
 
     //validador privado es para que nada pueda cambiar la información NO CAMBIAR
     private Validador() {
     }
 
-@FunctionalInterface
+    @FunctionalInterface
     public interface Regla {
+
         boolean cumple(String valor);
     }
 
@@ -67,7 +60,7 @@ public final class Validador {
     public static boolean esPositivo(double v) {
         return v > 0;
     }
-    
+
     public static boolean esNoNegativo(double v) {
         return v >= 0;
     }
