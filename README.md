@@ -1,6 +1,6 @@
-# Sistema de Gestión de Inventario y Ventas — Bodega “Erika”
+# Sistema de Gestión de Inventario y Ventas — Bodega "Erika"
 
-Aplicación de consola desarrollada en **Java 21 (Maven / Apache NetBeans)** aplicando Programación Orientada a Objetos (POO) y almacenamiento en memoria mediante `ArrayList` (sin base de datos ni interfaz gráfica).
+Aplicación de consola en **Java 21 (Maven / Apache NetBeans)** que aplica Programación Orientada a Objetos. Los datos se guardan solo en memoria con `ArrayList`, sin base de datos ni interfaz gráfica.
 
 ## Datos académicos
 - **Universidad:** Universidad Nacional del Santa (UNS)
@@ -15,30 +15,67 @@ Aplicación de consola desarrollada en **Java 21 (Maven / Apache NetBeans)** apl
 - Diogo Richard Alessandro Henríquez Ponce
 - Brandon Alejandro Meléndez Arcila
 
-## Estructura del proyecto
-- **`com.bodega.sistemabodega`**
-  - `EntidadComercial` *(clase abstracta)*, `Cliente`, `Proveedor`
-  - `Imprimible` *(interfaz)*
-  - `Categoria`, `Producto`
-  - `Venta`, `DetalleVenta`, `Boleta`
-  - `Abastecimiento`, `BajaProducto`
-  - `SistemaBodega` *(clase principal con menú de consola)*
-- **`com.bodega.sistemabodega.util`**
-  - `Consola`, `Constante`, `Formato`, `Validador`
-- **`docs/`**
-  - Diagrama de clases UML (`SistemaBodega_UML.mdj` y versión exportada en `.png`)
+## Cumplimiento de requisitos
 
-## Conceptos de POO aplicados y dónde verlos
-| Concepto | Implementación |
+### 1. Clases del dominio con encapsulamiento y validaciones (10 clases)
+Los atributos son `private`, salvo `documento` en `EntidadComercial`, que es `protected` para que `Cliente` y `Proveedor` lo validen y asignen en su propio `setDocumento()`. Cada clase valida sus datos en setters o en el constructor y lanza `IllegalArgumentException` si son inválidos.
+
+| Clase | Validación principal |
 | :--- | :--- |
-| **Encapsulamiento y validación** | Atributos `private`/`protected`, setters con excepciones y utilitario `Validador` (DNI 8 dígitos, RUC 11, teléfono 9+) |
-| **Clase abstracta y herencia** | `EntidadComercial` (`generarResumen()` abstracto) extendida por `Cliente` y `Proveedor` con `@Override` |
-| **Interfaz** | `Imprimible` (`imprimir()`) implementada en `Producto` (opción 2) y `Boleta` (opción 5) |
-| **Polimorfismo y ligadura dinámica** | `ArrayList<EntidadComercial> entidades` recorrida en `listarDirectorioComercial()` (opción 10) |
-| **Downcasting verificado** | Uso de `instanceof` antes de convertir en `buscarCliente()`, `existeCliente()` y `obtenerProveedores()` (opciones 5 y 7) |
-| **Agregación** | `Categoria` – `Producto` (los productos conservan su categoría de respaldo al eliminarla) |
-| **Composición** | `Venta` – `DetalleVenta` (el detalle congela precio y costo histórico y depende de la venta) |
-| **Asociación** | `Abastecimiento` (`Proveedor` – `Producto`), `BajaProducto` (`Producto`), `Boleta` (`Venta`) y `Venta` (`Cliente`) |
+| `EntidadComercial` | Documento y nombre no vacíos; teléfono de 9+ dígitos (`setTelefono`) |
+| `Cliente` | DNI de 8 dígitos (`setDocumento`) |
+| `Proveedor` | RUC de 11 dígitos (`setDocumento`); rubro no vacío (`setRubro`) |
+| `Categoria` | Nombre no vacío (`setNombre`); producto no nulo (`agregarProducto`) |
+| `Producto` | Precios > 0, stock ≥ 0, unidad UND/KG/LT (`setPrecioCompra`, `setStock`, `setUnidad`) |
+| `Venta` | Cliente obligatorio; tipo de pago permitido (`setTipopago`); pago ≥ total (`registrarPago`) |
+| `DetalleVenta` | Producto no nulo; cantidad > 0 |
+| `Boleta` | Venta obligatoria |
+| `Abastecimiento` | Proveedor y producto obligatorios; cantidad y costo > 0 |
+| `BajaProducto` | Motivo válido (`Validador.esMotivoBajaValido`); stock suficiente |
+
+Las reglas reutilizables están centralizadas en `util/Validador` (`esDni`, `esRuc`, `esTelefono`, `esPositivo`…).
+
+### 2. Relaciones (con multiplicidad)
+| Tipo | Relación | Multiplicidad | Justificación |
+| :--- | :--- | :--- | :--- |
+| **Composición** | `Venta` ◆— `DetalleVenta` | 1 — 1..* | El detalle solo se crea dentro de `Venta.agregarDetalle()` y no existe sin su venta. Congela el precio y costo del momento. |
+| **Agregación** | `Categoria` ◇— `Producto` | 0..1 — 0..* | La categoría agrupa productos, pero al eliminarla (`gestionarCategorias`, opción 6) los productos sobreviven con `desvincularCategoria()`. |
+| **Asociación** | `Venta` — `Cliente` | 0..* — 1 | Cada venta pertenece a un cliente; un cliente puede tener muchas ventas. |
+| **Asociación** | `Abastecimiento` — `Proveedor` / `Producto` | 0..* — 1 | Cada reposición registra un proveedor y un producto. |
+| **Asociación** | `BajaProducto` — `Producto` | 0..* — 1 | Cada baja afecta a un producto. |
+| **Asociación** | `DetalleVenta` — `Producto` | 0..* — 1 | Cada línea de venta referencia un producto. |
+| **Asociación** | `Boleta` — `Venta` | 1 — 1 | La boleta es el comprobante de una venta. |
+
+### 3. Herencia
+`EntidadComercial` es la superclase de `Cliente` y `Proveedor`. Ambas sobrescriben con `@Override` el método `generarResumen()` y también `setDocumento()`, porque cada una valida un documento distinto (DNI o RUC) y lo asignan directamente gracias a que el atributo es `protected`.
+
+### 4. Polimorfismo
+- **Colección polimórfica:** `ArrayList<EntidadComercial> entidades` en `SistemaBodega.main` guarda clientes y proveedores juntos.
+- **Upcasting:** en `registrarCliente()` y `registrarProveedor()` (opciones 3 y 4) se agrega un `Cliente` o `Proveedor` a la lista del tipo padre.
+- **Ligadura dinámica:** `listarDirectorioComercial()` (opción 10) llama a `entidad.generarResumen()`, y Java ejecuta en tiempo de ejecución la versión de `Cliente` o de `Proveedor`.
+- **Downcasting con `instanceof`:** `buscarCliente()` (opción 5) y `obtenerProveedores()` (opción 7) verifican el tipo antes de convertir.
+
+### 5. Abstracción
+- **Clase abstracta:** `EntidadComercial`, con el método abstracto `generarResumen()`.
+- **Interfaz:** `Imprimible` (`imprimir()`), implementada por `Producto` (usada en la opción 2) y `Boleta` (usada en la opción 5).
+
+### 6. Tecnología y alcance
+- Consola en Java 21 con NetBeans (Maven). Datos solo en memoria con `ArrayList`, sin base de datos ni GUI.
+- **10 funcionalidades demostrables** (ver menú).
+- **Diagrama de clases en StarUML:** `docs/SistemaBodega_UML.mdj` y `docs/SistemaBodega_UML.png`. `EntidadComercial` y `generarResumen()` en cursiva, `Imprimible` con `«interface»` y realización en línea punteada.
+
+## Estructura del proyecto
+```
+src/main/java/com/bodega/sistemabodega/
+├── EntidadComercial (abstracta), Cliente, Proveedor
+├── Imprimible (interfaz)
+├── Categoria, Producto
+├── Venta, DetalleVenta, Boleta
+├── Abastecimiento, BajaProducto
+├── SistemaBodega     (clase principal con menú)
+└── util/  Consola, Constante, Formato, Validador
+docs/  Diagrama de clases UML (.mdj y .png)
+```
 
 ## Menú principal
 1. Registrar Producto
@@ -54,10 +91,9 @@ Aplicación de consola desarrollada en **Java 21 (Maven / Apache NetBeans)** apl
 11. Salir del Menú
 
 ## Cómo ejecutar
-**Desde Apache NetBeans:**
-1. Abrir el proyecto Maven (`Producto-Programacion-I-Bodega`).
-2. Ejecutar **Run** (`F6`).
+**Desde Apache NetBeans:** abrir el proyecto Maven `Producto-Programacion-I-Bodega` y ejecutar **Run** (`F6`).
 
-**Desde terminal (requiere JDK 21+ y Maven):**
+**Desde terminal (JDK 21+ y Maven):**
 ```bash
 mvn compile exec:java -Dexec.mainClass=com.bodega.sistemabodega.SistemaBodega
+```
