@@ -105,6 +105,15 @@ public class SistemaBodega {
         return false;
     }
 
+    private static boolean existeDocumento(ArrayList<EntidadComercial> entidades, String documento) {
+        for (EntidadComercial e : entidades) {
+            if (e.getDocumento().equals(documento)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     private static ArrayList<Proveedor> obtenerProveedores(ArrayList<EntidadComercial> entidades) {
         ArrayList<Proveedor> proveedores = new ArrayList<>();
         for (EntidadComercial e : entidades) {
@@ -171,6 +180,10 @@ public class SistemaBodega {
                 Validador::esDni,
                 "DNI invalido. Debe contener exactamente 8 digitos."
         );
+        if (existeDocumento(entidades, dni)) {
+            System.out.println("Ya existe un cliente registrado con ese DNI.");
+            return;
+        }
         String nombre = Consola.leerTexto("Ingresa el Nombre del Cliente: ");
         String telefono = Consola.leerConValidacion(
                 "Ingresa el Telefono (opcional, Enter para omitir): ",
@@ -191,6 +204,10 @@ public class SistemaBodega {
                 Validador::esRuc,
                 "RUC invalido. Debe contener exactamente 11 digitos."
         );
+        if (existeDocumento(entidades, ruc)) {
+            System.out.println("Ya existe un proveedor registrado con ese RUC.");
+            return;
+        }
         String razonSocial = Consola.leerTexto("Ingresa la Razon Social: ");
         String rubro = Consola.leerTexto("Ingresa el Rubro: ");
         String telefono = Consola.leerConValidacion(
